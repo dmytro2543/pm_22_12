@@ -1,0 +1,24 @@
+{
+  "name": "pm_22_12",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "gulp build",
+    "start": "gulp",
+    "dev": "gulp"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "devDependencies": {
+    "browser-sync": "3.0.4",
+    "gulp": "5.0.1",
+    "gulp-clean-css": "4.3.0",
+    "gulp-concat": "2.6.1",
+    "gulp-file-include": "2.3.0",
+    "gulp-sass": "6.0.1",
+    "gulp-svgmin": "4.1.0",
+    "gulp-terser": "2.1.0",
+    "sass": "1.109.0"
+  }
+}
