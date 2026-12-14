@@ -11,6 +11,8 @@
     "node": ">=20.19.0"
   },
   "devDependencies": {
+    "@fontsource-variable/raleway": "5.3.1",
+    "bootstrap": "5.3.8",
     "browser-sync": "3.0.4",
     "gulp": "5.0.1",
     "gulp-clean-css": "4.3.0",

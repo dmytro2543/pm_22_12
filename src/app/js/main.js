@@ -1,1 +1,1 @@
-document.querySelector('button').addEventListener('click', toggleGoal);
+document.addEventListener('DOMContentLoaded', setTitle);

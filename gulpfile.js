@@ -57,7 +57,24 @@ function images() {
         .pipe(dest('dist/imgs'));
 }
 
-const build = series(clean, parallel(html, styles, scripts, images));
+function bootstrapCSS() {
+    return src('node_modules/bootstrap/dist/css/bootstrap.min.css')
+        .pipe(dest('dist/css'));
+}
+
+function bootstrapJS() {
+    return src('node_modules/bootstrap/dist/js/bootstrap.bundle.min.js')
+        .pipe(dest('dist/js'));
+}
+
+function fonts() {
+    const dir = 'node_modules/@fontsource-variable/raleway/';
+    return src([dir + 'files/raleway-latin-wght-*.woff2', dir + 'LICENSE'],
+        { encoding: false })
+        .pipe(dest('dist/fonts'));
+}
+
+const build = series(clean, parallel(html, styles, scripts, images, fonts, bootstrapCSS, bootstrapJS));
 
 function reload(done) {
     browser.reload();
@@ -79,5 +96,8 @@ exports.html = html;
 exports.styles = styles;
 exports.scripts = scripts;
 exports.images = images;
+exports.bootstrapCSS = bootstrapCSS;
+exports.bootstrapJS = bootstrapJS;
+exports.fonts = fonts;
 exports.build = build;
 exports.default = series(build, serve, observe);
