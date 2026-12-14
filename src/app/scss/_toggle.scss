@@ -1,0 +1,28 @@
+@use 'theme' as t;
+
+.toggle {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: inherit;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    text-transform: inherit;
+    font: inherit;
+    &:focus-visible { outline: 2px solid t.$blue; outline-offset: 4px; }
+}
+.arrow {
+    margin-left: auto;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    width: .43em;
+    height: .43em;
+    transform: rotate(45deg);
+    transition: transform .18s ease;
+    &.rotated { transform: rotate(-45deg); }
+}
+@media screen { .resume .is-hidden { display: none; } }
+@media print { .arrow { display: none; } }
+@media (prefers-reduced-motion: reduce) { .arrow { transition: none; } }
