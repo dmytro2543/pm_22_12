@@ -1,0 +1,83 @@
+@use 'theme' as t;
+
+@font-face {
+    font-family: Raleway;
+    src: url('../fonts/raleway-latin-wght-normal.woff2');
+    font-weight: 100 900;
+}
+
+@font-face {
+    font-family: Raleway;
+    src: url('../fonts/raleway-latin-wght-italic.woff2');
+    font-weight: 100 900;
+    font-style: italic;
+}
+body { background: #ddd; color: t.$ink; font-family: t.$font; }
+.resume {
+    max-width: 1080px;
+    container-type: inline-size;
+    background: white;
+    padding: 0;
+    margin: 3vw auto;
+    box-shadow: 0 15px 50px #0002;
+}
+.row { font-size: 1.57cqw; line-height: 1.5; }
+.left {
+    background: t.$ink;
+    color: white;
+    padding: 9.5cqw 6.6cqw 9cqw 7.9cqw;
+    --paper: #{t.$ink};
+}
+.right {
+    padding: 10.27cqw 8cqw 9cqw 6.6cqw;
+    --paper: white;
+}
+h2 { @include t.heading; }
+h3 { font-weight: 800; font-size: 1.84cqw; text-transform: uppercase; }
+p, ul, h1, h3, .list-unstyled { margin: 0; }
+.timeline {
+    position: relative;
+    margin-left: 2.03cqw;
+    padding-left: 3.75cqw;
+    &::before {
+        content: '';
+        position: absolute;
+        left: -.13cqw;
+        width: .26cqw;
+        top: -3.1cqw;
+        bottom: -1.4cqw;
+        background: t.$blue;
+    }
+    li {
+        position: relative;
+        &::before {
+            content: '';
+            position: absolute;
+            left: -4.35cqw;
+            top: .48cqw;
+            width: 1.2cqw;
+            height: 1.2cqw;
+            border-radius: 50%;
+            background: t.$blue;
+            box-shadow: 0 0 0 .45cqw var(--paper);
+        }
+    }
+}
+@media (max-width: 767px) {
+    .resume { margin: 0; max-width: 550px; margin-inline: auto; }
+    .row { font-size: 16px; }
+    .left, .right { padding: 32px 7%; }
+    h2 { font-size: 22px; gap: 14px; margin-bottom: 22px; }
+    h2 img { width: 36px; }
+    h3 { font-size: 17px; }
+    .timeline {
+        margin-left: 18px;
+        padding-left: 32px;
+        &::before { top: -22px; left: -1px; width: 2px; }
+        li::before { left: -37px; width: 10px; height: 10px; top: 6px; }
+    }
+}
+@media print {
+    @page { size: A4; margin: 0; }
+    .resume { margin: 0; box-shadow: none; print-color-adjust: exact; }
+}

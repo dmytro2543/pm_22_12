@@ -1,0 +1,32 @@
+@use 'theme' as t;
+
+.profile {
+    display: flex;
+    justify-content: space-between;
+    margin-right: -6.6cqw;
+    margin-bottom: 6.16cqw;
+    .identity {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        text-transform: uppercase;
+        align-self: flex-start;
+        line-height: 1;
+        white-space: nowrap;
+    }
+    h1 { font-size: 4.67cqw; font-weight: 900; line-height: 1; margin-left: -.6cqw; }
+    p { font-size: 2cqw; letter-spacing: .18cqw; margin-bottom: 1.65cqw; margin-right: .9cqw; }
+    .photo {
+        width: 29.1cqw;
+        height: 36cqw;
+        background: #aaa;
+        border: .86cqw solid white;
+        border-right: 0;
+    }
+    @media (max-width: 767px) {
+        margin-right: -7cqw;
+        margin-bottom: 42px;
+        h1 { font-size: 9.6cqw; }
+        p { font-size: 4cqw; letter-spacing: .3cqw; margin-right: 2cqw; margin-bottom: 3cqw; }
+        .photo { width: 64cqw; height: 76cqw; border-width: 1.6cqw; }
+    }
+}

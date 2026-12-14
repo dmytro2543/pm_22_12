@@ -1,0 +1,8 @@
+@use 'theme' as t;
+
+.about {
+    margin-bottom: 5.1cqw;
+    p { line-height: 1.65; }
+    p + p { margin-top: 2.7cqw; }
+    @media (max-width: 767px) { margin-bottom: 40px; }
+}

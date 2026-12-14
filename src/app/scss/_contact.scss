@@ -1,0 +1,21 @@
+@use 'theme' as t;
+
+.contact {
+    margin-bottom: 7.3cqw;
+    li {
+        display: flex;
+        align-items: center;
+        gap: 1.25cqw;
+        line-height: 1.28;
+        &::before { top: 1.4cqw; }
+        img { width: 2.5cqw; }
+    }
+    li + li { margin-top: 1.4cqw; }
+    @media (max-width: 767px) {
+        margin-bottom: 50px;
+        li { gap: 10px; font-size: 14px; }
+        li + li { margin-top: 14px; }
+        li img { width: 24px; }
+        li::before { top: 12px; }
+    }
+}

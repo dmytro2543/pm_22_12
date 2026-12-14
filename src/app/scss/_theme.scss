@@ -1,0 +1,21 @@
+$ink: #283439;
+$blue: #02c5dc;
+$font: Raleway, Arial, sans-serif;
+$gap: 1cqw;
+
+@mixin heading {
+    display: flex;
+    align-items: center;
+    gap: 1.7cqw;
+    font-weight: 800;
+    font-size: 2.74cqw;
+    line-height: 1;
+    text-transform: uppercase;
+    margin-bottom: $gap * 3;
+    img { width: 4.06cqw; }
+}
+%period {
+    color: $blue;
+    font-size: 1.55cqw;
+    font-variant-numeric: lining-nums;
+}

@@ -1,0 +1,11 @@
+@use 'theme' as t;
+
+.references {
+    h3 { margin-bottom: .5cqw; }
+    span { display: block; line-height: 1.18; }
+    li + li { margin-top: 2.05cqw; }
+    @media (max-width: 767px) {
+        span { font-size: 14px; overflow-wrap: anywhere; }
+        li + li { margin-top: 20px; }
+    }
+}

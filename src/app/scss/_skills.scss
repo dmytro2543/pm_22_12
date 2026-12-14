@@ -1,0 +1,15 @@
+@use 'theme' as t;
+
+.skills {
+    ul { display: grid; grid-template-columns: 1fr 1.14fr; gap: 1.02cqw 1.6cqw; }
+    li { display: flex; justify-content: space-between; font-size: 1.2cqw; }
+    .rating {
+        color: t.$blue;
+        white-space: nowrap;
+        span { color: #78878d; }
+    }
+    @media (max-width: 767px) {
+        ul { grid-template-columns: 1fr; gap: 8px; }
+        li { font-size: 15px; }
+    }
+}

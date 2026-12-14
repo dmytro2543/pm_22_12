@@ -1,0 +1,16 @@
+@use 'theme' as t;
+
+.jobs {
+    margin-bottom: 6.75cqw;
+    .position { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    strong { @extend %period; font-weight: 700; }
+    em { display: block; margin: .35cqw 0 1.45cqw; font-weight: 500; }
+    p { max-width: 28.5cqw; line-height: 1.44; }
+    li + li { margin-top: 2.3cqw; }
+    @media (max-width: 767px) {
+        margin-bottom: 46px;
+        strong { font-size: 15px; }
+        p { max-width: none; }
+        li + li { margin-top: 24px; }
+    }
+}

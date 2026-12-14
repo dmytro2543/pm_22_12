@@ -1,0 +1,13 @@
+@use 'theme' as t;
+
+.education {
+    margin-bottom: 6.9cqw;
+    span { display: block; font-size: 1.35cqw; text-transform: uppercase; margin: .52cqw 0; }
+    strong { @extend %period; font-weight: 400; }
+    li + li { margin-top: 2.55cqw; }
+    @media (max-width: 767px) {
+        margin-bottom: 44px;
+        span, strong { font-size: 14px; }
+        li + li { margin-top: 22px; }
+    }
+}
