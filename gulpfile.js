@@ -74,7 +74,11 @@ function fonts() {
         .pipe(dest('dist/fonts'));
 }
 
-const build = series(clean, parallel(html, styles, scripts, images, fonts, bootstrapCSS, bootstrapJS));
+function data() {
+    return src(app + 'data.json').pipe(dest('dist'));
+}
+
+const build = series(clean, parallel(html, styles, scripts, images, data, fonts, bootstrapCSS, bootstrapJS));
 
 function reload(done) {
     browser.reload();
@@ -86,6 +90,7 @@ function serve(done) {
 }
 
 function observe() {
+    watch(app + 'data.json', series(data, reload));
     watch(app + '**/*.html', series(html, reload));
     watch(app + 'scss/**/*.scss', series(styles, reload));
     watch(app + 'js/**/*.js', series(scripts, reload));
@@ -99,5 +104,6 @@ exports.images = images;
 exports.bootstrapCSS = bootstrapCSS;
 exports.bootstrapJS = bootstrapJS;
 exports.fonts = fonts;
+exports.data = data;
 exports.build = build;
 exports.default = series(build, serve, observe);

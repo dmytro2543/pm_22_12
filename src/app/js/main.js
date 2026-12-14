@@ -1,107 +1,53 @@
-const profile = {
-    "person": {
-        "firstName": "Noel",
-        "lastName": "Taylor",
-        "role": "Graphic & Web Designer"
-    },
-    "about": [
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type. ",
-        "It has survived not only five centuries, but the leap into electronic typesetting unchanged."
-    ],
-    "education": [
-        {
-            "school": "Stanford University",
-            "degree": "Master Degree Graduate",
-            "years": "2011 - 2013"
-        },
-        {
-            "school": "University of Chicago",
-            "degree": "Bachelor Degree Graduate",
-            "years": "2007 - 2010"
+function isText(value) {
+    return typeof value === 'string' && value.trim() !== '';
+}
+
+function checkRows(rows, fields) {
+    if (!Array.isArray(rows)) return false;
+    for (const row of rows) {
+        for (const field of fields) {
+            if (!row || !isText(row[field])) return false;
         }
-    ],
-    "skills": [
-        {
-            "name": "Adobe Photoshop",
-            "level": 4
-        },
-        {
-            "name": "Adobe Illustrator",
-            "level": 4
-        },
-        {
-            "name": "Microsoft Word",
-            "level": 4
-        },
-        {
-            "name": "Microsoft Powerpoint",
-            "level": 4
-        },
-        {
-            "name": "HTML-S/CSS-3",
-            "level": 4
-        }
-    ],
-    "contact": [
-        {
-            "icon": "phone",
-            "lines": [
-                "+1-718-310-5588",
-                "+1-313-381-8167"
-            ]
-        },
-        {
-            "icon": "web",
-            "lines": [
-                "www.yourwebsite.com",
-                "yourinfo@email.com"
-            ]
-        },
-        {
-            "icon": "location",
-            "lines": [
-                "769 Prudence Street",
-                "Lincoln Park, MI 48146"
-            ]
-        }
-    ],
-    "jobs": [
-        {
-            "title": "Web Designer",
-            "company": "Creative Agency / Chicago",
-            "years": "2020 -Present",
-            "description": "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type."
-        },
-        {
-            "title": "Graphic Designer",
-            "company": "Creative Market / Chicago",
-            "years": "2015 -2020",
-            "description": "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type."
-        },
-        {
-            "title": "Marketing Manager",
-            "company": "Manufacturing Agency / NJ",
-            "years": "2013 -2015",
-            "description": "Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type."
-        }
-    ],
-    "references": [
-        {
-            "name": "Darwin B. Magana",
-            "address": "2813 Shobe Lane Mancos, CO.",
-            "phone": "Tel: +1-970-533-3393",
-            "email": "Email: www.yourwebsite.com"
-        },
-        {
-            "name": "Robert J. Belvin",
-            "address": "2119 Fairfax Drive Newark, NJ.",
-            "phone": "Tel: +1-908-987-5103",
-            "email": "Email: www.yourwebsite.com"
-        }
-    ]
-};
+    }
+    return true;
+}
+
+function validProfile(data) {
+    if (!data || !checkRows([data.person], ['firstName', 'lastName', 'role'])) return false;
+    if (!Array.isArray(data.about) || !data.about.every(isText)) return false;
+    if (!checkRows(data.education, ['school', 'degree', 'years'])) return false;
+    if (!checkRows(data.jobs, ['title', 'years', 'company', 'description'])) return false;
+    if (!checkRows(data.references, ['name', 'address', 'email', 'phone'])) return false;
+    if (!checkRows(data.skills, ['name']) || !checkRows(data.contact, ['icon'])) return false;
+    for (const skill of data.skills) {
+        if (!Number.isInteger(skill.level) || skill.level < 0 || skill.level > 5) return false;
+    }
+    for (const contact of data.contact) {
+        if (!/^[a-z-]+$/.test(contact.icon)) return false;
+        if (!Array.isArray(contact.lines) || !contact.lines.length
+            || !contact.lines.every(isText)) return false;
+    }
+    return true;
+}
+
+async function loadProfile() {
+    const status = document.getElementById('status');
+    try {
+        const response = await fetch('data.json');
+        // Fetch не перетворює статус 404 на виняток автоматично.
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const data = await response.json();
+        if (!validProfile(data)) throw new Error('Неправильний формат даних');
+        showProfile(data);
+        document.querySelector('main').hidden = false;
+        status.hidden = true;
+    } catch (error) {
+        status.textContent = 'Не вдалося завантажити резюме. Оновіть сторінку.';
+        status.className = 'alert alert-danger';
+    }
+}
 
 document.addEventListener('DOMContentLoaded', function () {
     bindButtons();
-    showProfile(profile);
+    loadProfile();
 });
